@@ -1,4 +1,5 @@
 ﻿# Claude LLM Council
+![LLM Council : 5 conseillers IA autour d'une table, avec un Chairman](assets/LLM_Council_hero_table_v2.jpeg)
 
 > Soumettez vos décisions à 5 conseillers IA en parallèle. Peer review anonyme, synthèse actionnable.
 
@@ -89,6 +90,7 @@ Le skill s'active sur ces expressions (suivies de votre question) :
 - FR : *« fais le council sur… »*, *« soumet ça au conseil »*
 
 ## Comment ça marche
+![Les étapes du LLM Council : cadrage, 5 conseillers, peer review anonyme, verdict](assets/LLM_Council_workflow.jpeg)
 
 ```
 Votre question
@@ -146,15 +148,18 @@ Votre question
 
 ```
 llm-council/
-├── SKILL.md                  # Prompt principal (chargé par Claude)
-├── CHANGELOG.md              # Contient l'historique des changements autres ajustements du skill
-├── README.md                 # Ce fichier
+├── SKILL.md                                # Prompt principal (chargé par Claude)
+├── CHANGELOG.md                            # Contient l'historique des changements autres ajustements du skill
+├── README.md                               # Ce fichier
+├── assets/
+    ├── LLM Council_hero table_v2.jpeg      # Algorithme de shuffle
+    └── example.md                          # Exemple complet
 └── references/
-    ├── advisors.md           # Identités + consignes des 5 conseillers
-    ├── reviewer.md           # Instructions de peer review
-    ├── chairman.md           # Structure du verdict final
-    ├── anonymization.md      # Algorithme de shuffle
-    └── example.md            # Exemple complet
+    ├── advisors.md                         # Identités + consignes des 5 conseillers
+    ├── reviewer.md                         # Instructions de peer review
+    ├── chairman.md                         # Structure du verdict final
+    ├── anonymization.md                    # Algorithme de shuffle
+    └── example.md                          # Exemple complet
 ```
 
 ## Contraintes & limites
