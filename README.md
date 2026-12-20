@@ -1,4 +1,4 @@
-# Claude LLM Council
+﻿# Claude LLM Council
 
 > Soumettez vos décisions à 5 conseillers IA en parallèle. Peer review anonyme, synthèse actionnable.
 
@@ -31,7 +31,7 @@ Le skill est **portable** : le même dossier fonctionne sur tous les surfaces Cl
 
 ```bash
 # Option A : git clone
-git clone https://github.com/votre-repo/llm-council ~/.claude/skills/llm-council
+git clone https://github.com/Olivier29-Pro/llm-council ~/.claude/skills/llm-council
 
 # Option B : copie manuelle
 mkdir -p ~/.claude/skills/llm-council
