@@ -152,8 +152,8 @@ llm-council/
 ├── CHANGELOG.md                            # Contient l'historique des changements autres ajustements du skill
 ├── README.md                               # Ce fichier
 ├── assets/
-    ├── LLM Council_hero table_v2.jpeg      # Algorithme de shuffle
-    └── example.md                          # Exemple complet
+    ├── LLM Council_hero table_v2.jpeg      # Image d'en-tête
+    └── LLM_Council_workflow.jpeg           # Schéma des étapes
 └── references/
     ├── advisors.md                         # Identités + consignes des 5 conseillers
     ├── reviewer.md                         # Instructions de peer review
