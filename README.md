@@ -175,4 +175,5 @@ llm-council/
 |---|---|---|
 | Originale | Andrej Karpathy | Multi-modèles (GPT, Gemini, Claude, Grok), script Python |
 | Skill Claude | Ole Lehmann / tenfoldmarc | 5 personas sur un seul modèle, sub-agents natifs |
-| Entreprise | Apsodia | Opt-in fichiers, artifacts inline, filtre de coût |   
+| Entreprise | Apsodia | Opt-in fichiers, artifacts inline, filtre de coût |
+| Entreprise - Skill Claude structuré | Olivier Lhemann ([www.olivierlhemann.fr](https://www.olivierlhemann.fr)) | Dérivation : découpe `references/`, versioning, README, exemple, test |
