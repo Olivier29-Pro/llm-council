@@ -1,0 +1,11 @@
+# Artifacts générés à l'exécution
+council-report-*.html
+council-transcript-*.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/   
