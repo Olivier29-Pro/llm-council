@@ -1,179 +1,186 @@
 ﻿# Claude LLM Council
-![LLM Council : 5 conseillers IA autour d'une table, avec un Chairman](assets/LLM_Council_hero_table_v2.jpeg)
 
-> Soumettez vos décisions à 5 conseillers IA en parallèle. Peer review anonyme, synthèse actionnable.
+**English** | [Français](README.fr.md)
 
-**Le LLM Council est un skill Claude qui orchestre 5 personas IA en délibération structurée — avec peer review anonymisée et synthèse finale — pour analyser une décision stratégique sous plusieurs angles avant de trancher.** Inspiré du framework open source d'Andrej Karpathy (cf. [LLM Council](https://github.com/karpathy/llm-council)), il existe aujourd'hui en plusieurs variantes, dont une version sécurisée développée par [Apsodia](https://www.apsodia.com/blog/skill-llm-council-claude) pour un usage professionnel en entreprise.
+![LLM Council: 5 AI advisors around a table, with a Chairman](assets/LLM_Council_hero_table_v2_en.jpeg)
 
-## Principe
+> Put your decisions to 5 AI advisors in parallel. Anonymous peer review, actionable synthesis.
 
-Au lieu de faire confiance à une seule réponse IA, le skill :
+**LLM Council is a Claude skill that runs 5 AI personas through a structured deliberation, with anonymized peer review and a final synthesis, to examine a strategic decision from several angles before you commit.** Inspired by Andrej Karpathy's open source framework (see [LLM Council](https://github.com/karpathy/llm-council)), it now exists in several variants, including a secured version developed by [Apsodia](https://www.apsodia.com/blog/skill-llm-council-claude) for professional use in companies.
 
-1. **Scan** votre workspace (opt-in - CLAUDE.md, mémoire, contexte projet)
-2. **Formule** votre question en prompt neutre
-3. **Lance 5 conseillers en parallèle**, chacun avec un style de pensée distinct
-4. **Anonymise** leurs réponses puis lance une **peer review croisée**
-5. **Synthétise** le verdict final via le Chairman
+## How it helps
+
+Instead of trusting a single AI answer, the skill:
+
+1. **Scans** your workspace (opt-in: CLAUDE.md, memory, project context)
+2. **Reframes** your question as a neutral prompt
+3. **Runs 5 advisors in parallel**, each with a distinct thinking style
+4. **Anonymizes** their responses, then runs a **cross peer review**
+5. **Synthesizes** the final verdict through the Chairman
 
 ## Installation
 
 ### Claude Cowork (desktop)
 
-Le skill est **portable** : le même dossier fonctionne sur tous les surfaces Claude.
+The skill is **portable**: the same folder works on every Claude surface.
 
-1. Ouvrez l'app **Claude Desktop** (macOS / Windows / Linux) → onglet **Cowork**
+1. Open the **Claude Desktop** app (macOS / Windows / Linux) → **Cowork** tab
 2. Sidebar → **Customize** → **Skills** → **+** → **Upload a skill**
-3. Sélectionnez le `.zip` du dossier `llm-council/`
-4. Le skill apparaît dans la liste, activé par défaut
+3. Select the `.zip` of the `llm-council/` folder
+4. The skill appears in the list, enabled by default
 
-> **Note :** Cowork ne lit pas le répertoire `~/.claude/skills/` — l'upload via l'UI est obligatoire (contrairement à Claude Code qui le lit nativement).   
+> **Note:** Cowork does not read the `~/.claude/skills/` directory, so uploading through the UI is required (unlike Claude Code, which reads it natively).
 
 ### Claude Code (terminal)
 
 ```bash
-# Option A : git clone
+# Option A: git clone
 git clone https://github.com/Olivier29-Pro/llm-council ~/.claude/skills/llm-council
 
-# Option B : copie manuelle
+# Option B: manual copy
 mkdir -p ~/.claude/skills/llm-council
 cp -r . ~/.claude/skills/llm-council/
 ```
 
-Redémarrez Claude Code.
+Restart Claude Code.
 
 ### Claude.ai (web)
 
-1. Settings → **Capabilities** → activez *Code execution*
-2. Customize → **Skills** → **+ Create skill** → *Upload a skill* → sélectionnez le `.zip`
-3. Activez le toggle
+1. Settings → **Capabilities** → enable *Code execution*
+2. Customize → **Skills** → **+ Create skill** → *Upload a skill* → select the `.zip`
+3. Turn the toggle on
 
-## Utilisation
+## Usage
 
-### Prompt prêt à copier
+### Ready-to-copy prompt
 
 ```text
-Lance le LLM Council sur cette question : {{decision}}.
-Contexte : {{contexte}}.
-Contraintes : {{contraintes}}.
-Ce que j'attends : une analyse des 5 conseillers, leur peer review, et une synthèse actionnable du Chairman avec un plan à 72 heures.
+Run the LLM Council on this question: {{decision}}.
+Context: {{context}}.
+Constraints: {{constraints}}.
+What I expect: an analysis from the 5 advisors, their peer review, and an actionable synthesis from the Chairman with a 72-hour plan.
 ```
 
-> **Variables à remplir :**
-> - `{{decision}}` — la question à soumettre
-> - `{{contexte}}` — éléments pertinents sur votre situation, votre marché, vos contraintes
-> - `{{contraintes}}` — budget, délai, ressources disponibles
+> **Variables to fill in:**
+> - `{{decision}}`: the question to submit
+> - `{{context}}`: relevant details about your situation, your market, your constraints
+> - `{{constraints}}`: budget, deadline, available resources
 
-### Exemples d'utilisation
+### Example questions
 
-**Bonnes questions pour le council :**
+**Good questions for the council:**
 
-- *« Je lance mon offre à 97 € ou à 497 € ? »*
-- *« Je pivote d'un produit self-serve vers un service managé — est-ce le bon moment ? »*
-- *« Mon landing page convertit à 2 %. Que manque-t-il ? »*
-- *« Je dois embaucher un senior ou deux juniors. Le council tranche. »*
-- *« Mon pricing : 49 €/mois avec free tier ou 99 €/mois sans ? »*
+- *"Should I launch my offer at €97 or €497?"*
+- *"I'm pivoting from a self-serve product to a managed service. Is this the right time?"*
+- *"My landing page converts at 2%. What's missing?"*
+- *"Should I hire one senior or two juniors? Let the council decide."*
+- *"My pricing: €49/month with a free tier, or €99/month without one?"*
 
-**Mauvaises questions (le skill les détecte et vous le signale) :**
+**Bad questions (the skill detects them and tells you):**
 
-- *« Quelle est la capitale de la France ? »* → factuelle, une seule réponse
-- *« Résume-moi ce PDF »* → tâche de production
-- *« Écris-moi un tweet »* → création, pas une décision
+- *"What is the capital of France?"* → factual, only one answer
+- *"Summarize this PDF for me"* → production task
+- *"Write me a tweet"* → creation, not a decision
 
-> **Règle simple :** si des personnes intelligentes et bien informées pourraient sincèrement être en désaccord sur la réponse, c'est une question de council. Sinon, demandez directement.   
+> **Rule of thumb:** if smart, well-informed people could genuinely disagree on the answer, it's a council question. Otherwise, just ask directly.
 
-### Déclencheurs
+### Triggers
 
-Le skill s'active sur ces expressions (suivies de votre question) :
+The skill activates on these phrases (followed by your question):
 
 - `council this` · `run the council` · `pressure-test this`
 - `stress-test this` · `war room this` · `debate this`
-- FR : *« fais le council sur… »*, *« soumet ça au conseil »*
+- In French: *« fais le council sur… »*, *« soumets ça au conseil »*
 
-## Comment ça marche
-![Les étapes du LLM Council : cadrage, 5 conseillers, peer review anonyme, verdict](assets/LLM_Council_workflow.jpeg)
+## How it works
+
+![The LLM Council steps: framing, 5 advisors, anonymous peer review, verdict](assets/LLM_Council_workflow_en.jpeg)
 
 ```
-Votre question
+Your question
       │
       ▼
 ┌─────────────┐
-│   Cadrage   │  Le skill reformule la question et pose jusqu'à 3
-└──────┬──────┘  questions si un contexte clé manque
+│   Framing   │  The skill reframes the question and asks up to 3
+└──────┬──────┘  questions if key context is missing
        │
        ▼
 ┌─────────────────────────────────────────┐
-│  5 conseillers en parallèle (Sonnet)    │
+│  5 advisors in parallel (Sonnet)        │
 │  Contrarian · First Principles ·        │
 │  Expansionist · Outsider · Executor     │
 └────────────────────┬────────────────────┘
                      │
                      ▼
 ┌─────────────────────────────────────────┐
-│  Anonymisation + Peer review (5 agents) │
-│  Chaque conseiller évalue les 4 autres  │
-│  sans savoir qui a écrit quoi           │
+│  Anonymization + Peer review (5 agents) │
+│  Each advisor reviews the 4 others      │
+│  without knowing who wrote what         │
 └────────────────────┬────────────────────┘
                      │
                      ▼
 ┌─────────────────────────────────────────┐
-│  Chairman (Opus) — Verdict final        │
-│  Accord / désaccord / angles morts /    │
-│  recommandation + action sous 72 h      │
+│  Chairman (Opus): final verdict         │
+│  Agreement / disagreement / blind spots │
+│  / recommendation + action within 72 h  │
 └─────────────────────────────────────────┘
 ```
 
-11 sous-agents, ~4 minutes, un seul modèle (Claude).
+11 sub-agents, ~4 minutes, a single model family (Claude).
 
-## Les 5 conseillers
+## The 5 advisors
 
-| Conseiller | Rôle |
+| Advisor | Role |
 |---|---|
-| **Le Contrarian** | Cherche la faille. Suppose que vous vous trompez et construit l'argumentaire le plus solide contre votre hypothèse. |
-| **Le First Principles Thinker** | Repart de zéro. Ignore le contexte immédiat et repose la question depuis ses fondements. |
-| **L'Expansionist** | Cherche l'upside. Part du principe que vous n'avez pas vu toute l'amplitude de l'opportunité. |
-| **L'Outsider** | Regard neuf. Ne connaît pas votre secteur — pose les questions naïves qui sont souvent les plus pertinentes. |
-| **L'Executor** | Que faire lundi matin ? Ne théorise pas. Transforme la délibération en plan d'action sous 72 h. |
+| **The Contrarian** | Looks for the flaw. Assumes you are wrong and builds the strongest case against your hypothesis. |
+| **The First Principles Thinker** | Starts from scratch. Ignores the immediate context and rebuilds the question from its foundations. |
+| **The Expansionist** | Looks for the upside. Assumes you haven't seen the full scale of the opportunity. |
+| **The Outsider** | Fresh eyes. Doesn't know your industry, and asks the naive questions that are often the most relevant. |
+| **The Executor** | What do you do Monday morning? No theorizing. Turns the deliberation into a 72-hour action plan. |
 
-## Sortie
+## Output
 
-| Artifact | Format | Usage |
+| Artifact | Format | Use |
 |---|---|---|
-| Verdict du Chairman | Inline dans la conversation | Lecture immédiate |
-| Rapport visuel | `report-[timestamp].html` | Partage, archivage |
-| Transcript complet | `council-transcript-[timestamp].md` | Audit, relecture |
+| Chairman's verdict | Inline in the conversation | Immediate reading |
+| Visual report | `report-[timestamp].html` | Sharing, archiving |
+| Full transcript | `council-transcript-[timestamp].md` | Audit, review |
 
-> **Note Apsodia :** dans la version entreprise, les artifacts sont générés inline par défaut. L'export fichier est opt-in.
+> **Apsodia note:** in the enterprise version, artifacts are generated inline by default. File export is opt-in.
 
-## Structure du skill
+## Skill structure
 
 ```
 llm-council/
-├── SKILL.md                                # Prompt principal (chargé par Claude)
-├── CHANGELOG.md                            # Contient l'historique des changements autres ajustements du skill
-├── README.md                               # Ce fichier
+├── SKILL.md                                # Main prompt (loaded by Claude)
+├── CHANGELOG.md                            # History of changes and other adjustments to the skill
+├── CONTRIBUTING.md                         # How to contribute
+├── LICENSE                                 # MIT
+├── README.md                               # This file
+├── README.fr.md                            # French version
 ├── assets/
-    ├── LLM Council_hero table_v2.jpeg      # Image d'en-tête
-    └── LLM_Council_workflow.jpeg           # Schéma des étapes
+│   ├── LLM_Council_hero_table_v2.jpeg      # Header image
+│   └── LLM_Council_workflow.jpeg           # Diagram of the steps
 └── references/
-    ├── advisors.md                         # Identités + consignes des 5 conseillers
-    ├── reviewer.md                         # Instructions de peer review
-    ├── chairman.md                         # Structure du verdict final
-    ├── anonymization.md                    # Algorithme de shuffle
-    └── example.md                          # Exemple complet
+    ├── advisors.md                         # Identities + instructions for the 5 advisors
+    ├── reviewer.md                         # Peer review instructions
+    ├── chairman.md                         # Structure of the final verdict
+    ├── anonymization.md                    # Shuffle algorithm
+    └── example.md                          # Full example
 ```
 
-## Contraintes & limites
+## Constraints & limits
 
-- **Pour quoi** : décisions stratégiques à enjeux, trade-offs réels, questions multi-options.
-- **Pas pour** : questions factuelles simples, oui/non triviaux, tâches de production.
-- **Coût** : 11 appels LLM par exécution (~4 min). Le filtre de coût en tokens (version Apsodia) limite le contexte injecté.
-- **Confidentialité** : le skill lit `CLAUDE.md` et la mémoire projet pour contextualiser. Vérifiez leur contenu avant usage en contexte sensible.
+- **Good for**: high-stakes strategic decisions, real trade-offs, multi-option questions.
+- **Not for**: simple factual questions, trivial yes/no questions, production tasks.
+- **Cost**: 11 LLM calls per run (~4 min). The token cost filter (Apsodia version) limits the injected context.
+- **Privacy**: the skill reads `CLAUDE.md` and project memory for context. Check their contents before using it in a sensitive setting.
 
 ## Versions
 
-| Version | Auteur | Particularité |
+| Version | Author | What sets it apart |
 |---|---|---|
-| Originale | Andrej Karpathy | Multi-modèles (GPT, Gemini, Claude, Grok), script Python |
-| Skill Claude | Ole Lehmann / tenfoldmarc | 5 personas sur un seul modèle, sub-agents natifs |
-| Entreprise | Apsodia | Opt-in fichiers, artifacts inline, filtre de coût |
-| Entreprise - Skill Claude structuré | Olivier Lhemann ([www.olivierlhemann.fr](https://www.olivierlhemann.fr)) | Dérivation : découpe `references/`, versioning, README, exemple, test |
+| Original | Andrej Karpathy | Multi-model (GPT, Gemini, Claude, Grok), Python script |
+| Claude skill | Ole Lehmann / tenfoldmarc | 5 personas on a single model, native sub-agents |
+| Enterprise | Apsodia | Opt-in files, inline artifacts, cost filter |
+| Enterprise - Structured Claude skill | Olivier Lhemann ([www.olivierlhemann.fr](https://www.olivierlhemann.fr)) | Derivative: `references/` split, versioning, README, example, test |
