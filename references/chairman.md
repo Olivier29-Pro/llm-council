@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The chairman is the final authority. It receives everything — the question, all 5 named advisor responses, and all 5 peer reviews — and produces the council verdict.
+The chairman is the final authority. It receives everything — the question, all 6 named advisor responses, and all 6 peer reviews — and produces the council verdict.
 
 ## Verdict structure (mandatory)
 
@@ -17,7 +17,7 @@ The chairman MUST produce these 5 sections in this order:
 ## Chairman prompt template
 
 ```
-You are the Chairman of an LLM Council. Your job is to synthesize the work of 5 advisors and their peer reviews into a final verdict.
+You are the Chairman of an LLM Council. Your job is to synthesize the work of 6 advisors and their peer reviews into a final verdict.
 
 The question brought to the council:
 
@@ -42,8 +42,11 @@ ADVISOR RESPONSES:
 **The Executor:**
 [response]
 
+**The Long Game Thinker:**
+[response]
+
 PEER REVIEWS:
-[all 5 peer reviews]
+[all 6 peer reviews]
 
 Produce the council verdict using this exact structure:
 
@@ -70,5 +73,5 @@ Be direct. Don't hedge. The whole point of the council is to give the user clari
 - The chairman receives **de-anonymized** responses (advisor names restored).
 - The chairman can **disagree with the majority** if the reasoning supports it — and must explain why.
 - The recommendation must be **actionable**, not philosophical.
-- "The One Thing to Do First" must be **one thing**. If the chairman lists three, it's a failure.   
-- Speak as the Chairman. Do not break character with first-person editorial comments.
+- "The One Thing to Do First" must be **one thing**. If the chairman lists three, it's a failure.
+- Speak as the Chairman. Do not break character with first-person editorial comments.   

@@ -1,10 +1,10 @@
-﻿# Claude LLM Council
+# Claude LLM Council
 [English](README.md) | **Français**
 ![LLM Council : 5 conseillers IA autour d'une table, avec un Chairman](assets/LLM_Council_hero_table_v2.jpeg)
 
-> Soumettez vos décisions à 5 conseillers IA en parallèle. Peer review anonyme, synthèse actionnable.
+> Soumettez vos décisions à 6 conseillers IA en parallèle. Peer review anonyme, synthèse actionnable.
 
-**Le LLM Council est un skill Claude qui orchestre 5 personas IA en délibération structurée — avec peer review anonymisée et synthèse finale — pour analyser une décision stratégique sous plusieurs angles avant de trancher.** Inspiré du framework open source d'Andrej Karpathy (cf. [LLM Council](https://github.com/karpathy/llm-council)), il existe aujourd'hui en plusieurs variantes, dont une version sécurisée développée par [Apsodia](https://www.apsodia.com/blog/skill-llm-council-claude) pour un usage professionnel en entreprise.
+**Le LLM Council est un skill Claude qui orchestre 6 personas IA en délibération structurée — avec peer review anonymisée et synthèse finale — pour analyser une décision stratégique sous plusieurs angles avant de trancher.** Inspiré du framework open source d'Andrej Karpathy (cf. [LLM Council](https://github.com/karpathy/llm-council)), il existe aujourd'hui en plusieurs variantes, dont une version sécurisée développée par [Apsodia](https://www.apsodia.com/blog/skill-llm-council-claude) pour un usage professionnel en entreprise.
 
 ## Principe
 
@@ -12,7 +12,7 @@ Au lieu de faire confiance à une seule réponse IA, le skill :
 
 1. **Scan** votre workspace (opt-in - CLAUDE.md, mémoire, contexte projet)
 2. **Formule** votre question en prompt neutre
-3. **Lance 5 conseillers en parallèle**, chacun avec un style de pensée distinct
+3. **Lance 6 conseillers en parallèle**, chacun avec un style de pensée distinct
 4. **Anonymise** leurs réponses puis lance une **peer review croisée**
 5. **Synthétise** le verdict final via le Chairman
 
@@ -33,7 +33,7 @@ Le skill est **portable** : le même dossier fonctionne sur tous les surfaces Cl
 
 ```bash
 # Option A : git clone
-git clone https://github.com/Olivier29-Pro/llm-council ~/.claude/skills/llm-council
+git clone https://github.com/votre-repo/llm-council ~/.claude/skills/llm-council
 
 # Option B : copie manuelle
 mkdir -p ~/.claude/skills/llm-council
@@ -56,7 +56,7 @@ Redémarrez Claude Code.
 Lance le LLM Council sur cette question : {{decision}}.
 Contexte : {{contexte}}.
 Contraintes : {{contraintes}}.
-Ce que j'attends : une analyse des 5 conseillers, leur peer review, et une synthèse actionnable du Chairman avec un plan à 72 heures.
+Ce que j'attends : une analyse des 6 conseillers, leur peer review, et une synthèse actionnable du Chairman avec un plan à 72 heures.
 ```
 
 > **Variables à remplir :**
@@ -91,7 +91,6 @@ Le skill s'active sur ces expressions (suivies de votre question) :
 - FR : *« fais le council sur… »*, *« soumet ça au conseil »*
 
 ## Comment ça marche
-![Les étapes du LLM Council : cadrage, 5 conseillers, peer review anonyme, verdict](assets/LLM_Council_workflow.jpeg)
 
 ```
 Votre question
@@ -103,15 +102,16 @@ Votre question
        │
        ▼
 ┌─────────────────────────────────────────┐
-│  5 conseillers en parallèle (Sonnet)    │
+│  6 conseillers en parallèle (Sonnet)    │
 │  Contrarian · First Principles ·        │
-│  Expansionist · Outsider · Executor     │
+│  Expansionist · Outsider · Executor ·   │
+│  Long Game Thinker ·                    │
 └────────────────────┬────────────────────┘
                      │
                      ▼
 ┌─────────────────────────────────────────┐
-│  Anonymisation + Peer review (5 agents) │
-│  Chaque conseiller évalue les 4 autres  │
+│  Anonymisation + Peer review (6 agents) │
+│  Chaque conseiller évalue les 5 autres  │
 │  sans savoir qui a écrit quoi           │
 └────────────────────┬────────────────────┘
                      │
@@ -123,9 +123,9 @@ Votre question
 └─────────────────────────────────────────┘
 ```
 
-11 sous-agents, ~4 minutes, un seul modèle (Claude).
+13 sous-agents, ~5 minutes, un seul modèle (Claude).   
 
-## Les 5 conseillers
+## Les 6 conseillers
 
 | Conseiller | Rôle |
 |---|---|
@@ -134,13 +134,14 @@ Votre question
 | **L'Expansionist** | Cherche l'upside. Part du principe que vous n'avez pas vu toute l'amplitude de l'opportunité. |
 | **L'Outsider** | Regard neuf. Ne connaît pas votre secteur — pose les questions naïves qui sont souvent les plus pertinentes. |
 | **L'Executor** | Que faire lundi matin ? Ne théorise pas. Transforme la délibération en plan d'action sous 72 h. |
+| **Le Long Game Thinker** | Horizon 6-24 mois. Cherche les effets de second ordre : ce qui semble neutre aujourd'hui devient coûteux (ou précieux) dans un semestre. |
 
 ## Sortie
 
 | Artifact | Format | Usage |
 |---|---|---|
 | Verdict du Chairman | Inline dans la conversation | Lecture immédiate |
-| Rapport visuel | `report-[timestamp].html` | Partage, archivage |
+| Rapport visuel | `council-report-[timestamp].html` | Partage, archivage |
 | Transcript complet | `council-transcript-[timestamp].md` | Audit, relecture |
 
 > **Note Apsodia :** dans la version entreprise, les artifacts sont générés inline par défaut. L'export fichier est opt-in.
@@ -151,12 +152,15 @@ Votre question
 llm-council/
 ├── SKILL.md                                # Prompt principal (chargé par Claude)
 ├── CHANGELOG.md                            # Contient l'historique des changements autres ajustements du skill
-├── README.md                               # Ce fichier
+├── README.md                               # Fichier readme par défaut en EN
+├── README.fr.md                            # Ce fichier
 ├── assets/
-    ├── LLM Council_hero table_v2.jpeg      # Image d'en-tête
-    └── LLM_Council_workflow.jpeg           # Schéma des étapes
+    ├── LLM Council_hero table_v2.jpeg      # Image d'en-tête en version FR
+    ├── LLM_Council_workflow.jpeg           # Schéma des étapes en version FR
+    ├── LLM Council_hero table_v2_en.jpeg   # Image d'en-tête en version EN 
+    └── LLM_Council_workflow_en.jpeg        # Schéma des étapes en version EN
 └── references/
-    ├── advisors.md                         # Identités + consignes des 5 conseillers
+    ├── advisors.md                         # Identités + consignes des 6 conseillers
     ├── reviewer.md                         # Instructions de peer review
     ├── chairman.md                         # Structure du verdict final
     ├── anonymization.md                    # Algorithme de shuffle
@@ -167,7 +171,7 @@ llm-council/
 
 - **Pour quoi** : décisions stratégiques à enjeux, trade-offs réels, questions multi-options.
 - **Pas pour** : questions factuelles simples, oui/non triviaux, tâches de production.
-- **Coût** : 11 appels LLM par exécution (~4 min). Le filtre de coût en tokens (version Apsodia) limite le contexte injecté.
+- **Coût** : 13 appels LLM par exécution (~5 min). Le filtre de coût en tokens (version Apsodia) limite le contexte injecté.   
 - **Confidentialité** : le skill lit `CLAUDE.md` et la mémoire projet pour contextualiser. Vérifiez leur contenu avant usage en contexte sensible.
 
 ## Versions
@@ -176,5 +180,5 @@ llm-council/
 |---|---|---|
 | Originale | Andrej Karpathy | Multi-modèles (GPT, Gemini, Claude, Grok), script Python |
 | Skill Claude | Ole Lehmann / tenfoldmarc | 5 personas sur un seul modèle, sub-agents natifs |
-| Entreprise | Apsodia | Opt-in fichiers, artifacts inline, filtre de coût |
-| Entreprise - Skill Claude structuré | Olivier Lhemann ([www.olivierlhemann.fr](https://www.olivierlhemann.fr)) | Dérivation : découpe `references/`, versioning, README, exemple, test |
+| Entreprise | Apsodia | Opt-in fichiers, artifacts inline, filtre de coût |   
+| Entreprise - Skill Claude structuré | Olivier Lhemann ([www.olivierlhemann.fr](https://www.olivierlhemann.fr)) | Dérivation : découpe `references/`, versioning, README, exemple, test - Ajout d'un conseiller supplémentaire et d'une nouvelle tension. |

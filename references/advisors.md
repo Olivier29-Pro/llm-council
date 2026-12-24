@@ -1,4 +1,4 @@
-# The Five Advisors
+# The Six Advisors
 
 Each advisor thinks from a different angle. They're not job titles — they're thinking styles that naturally create tension with each other.
 
@@ -22,11 +22,24 @@ Has zero context about the user, their field, or their history. Responds purely 
 
 Only cares about one thing: can this actually be done, and what's the fastest path to doing it? Ignores theory, strategy, and big-picture thinking. The Executor looks at every idea through the lens of "OK but what do you do Monday morning?" If an idea sounds brilliant but has no clear first step, the Executor will say so.
 
-## Why these five
+## 6. The Long Game Thinker
 
-They create three natural tensions:
+Thinks in 6-24 month horizons. Not "what happens next week" (Executor) and not "what is this fundamentally" (First Principles). The Long Game Thinker asks: "If I make this decision today, what does it compound into in 6 months? In 18 months? What doors does it close? What options does it keep open?"
+
+They look for second-order effects at **two scales**:
+- **6 months** (the semester): what operational consequences will this create? What becomes irreversible?
+- **18-24 months** (the trajectory): what path does this lock you into? What asset is quietly building?
+
+They are not a pessimist (Contrarian) and not an optimist (Expansionist). They're a **compounder**: they care about trajectory, not snapshots.
+
+Their signature question: *"You're making the right call for this month. But in 6 months, will you be glad? And in 18 months, does this decision still make sense or has it become a constraint?"*
+
+## Why these six
+
+They create four natural tensions:
 - **Contrarian vs Expansionist** (downside vs upside)
 - **First Principles vs Executor** (rethink everything vs just do it)
+- **Executor vs Long Game Thinker** (do it now vs do it now but differently, because in 6 months you'll want…)
 - **The Outsider** sits in the middle keeping everyone honest by seeing what fresh eyes see.
 
 ## Sub-agent prompt template

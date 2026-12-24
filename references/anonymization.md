@@ -6,10 +6,10 @@ Reviewers must evaluate responses on merit, not on knowing which advisor wrote t
 
 ## Procedure
 
-1. Collect all 5 advisor responses.
-2. Generate a **random permutation** of the 5 advisors.
-3. Assign letters A, B, C, D, E according to the permutation.
-4. Record the mapping (e.g. A = Expansionist, B = Outsider, C = Contrarian, D = Executor, E = First Principles Thinker).
+1. Collect all 6 advisor responses.
+2. Generate a **random permutation** of the 6 advisors.
+3. Assign letters A, B, C, D, E, F according to the permutation.
+4. Record the mapping (e.g. A = Expansionist, B = Outsider, C = Contrarian, D = Executor, E = Long Game Thinker, F = First Principles Thinker).
 5. Strip all identifying information from each response before passing to reviewers.
 6. Pass the mapping to the chairman step (de-anonymization).
 

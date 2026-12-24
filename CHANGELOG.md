@@ -9,7 +9,7 @@ Ce skill est une **dérivation successive** du framework LLM Council. Chaque mai
 | 1 | Andrej Karpathy | Concept original : multi-modèles, peer review anonyme, chairman. Script Python. | [GitHub](https://github.com/karpathy/llm-council) — MIT |
 | 2 | Ole Lehmann / tenfoldmarc | Adaptation en skill Claude : 5 personas, sub-agents natifs, un seul modèle. | Skill Claude (non publié sous licence formelle) |
 | 3 | Apsodia | Version entreprise : garde-fous (opt-in, token cap, inline). Skill mono-fichier. | [Blog Apsodia](https://www.apsodia.com/blog/skill-llm-council-claude) — CC BY |
-| 4 | **Olivier Lhemann** (cette repo) | Dérivation : découpe en `references/`, versioning, README, test. | [GitHub](https://github.com/Olivier29-Pro/llm-council) — MIT |
+| 4 | **Olivier Lhemann** (cette repo) | Dérivation : découpe en `references/`, versioning, README, test et ajout d'un 6ème conseiller "The long time Game Thinker | [GitHub](https://github.com/Olivier29-Pro/llm-council) — MIT |
 
 > **Note d'attribution :** ce skill est dérivé du travail de Karpathy, Lehmann/tenfoldmarc et Apsodia. Les modifications apportées sont listées dans le changelog ci-dessous.   
 
@@ -31,6 +31,15 @@ Ce skill est une **dérivation successive** du framework LLM Council. Chaque mai
 | Tu compares deux runs | Tu peux tracer quel prompt a produit quel verdict |
 
 ---
+
+## 2.0.0 — 2026-12-24
+
+- Ajout 6e advisor : The Long Game Thinker (horizon 6-24 mois, effets de compounding)
+- Nouvelle tension : Executor vs Long Game (now vs trajectory)
+- Anonymisation : A-E → A-F
+- 11 → 13 sous-agents par exécution
+- Mise à jour de tous les templates (advisors, reviewer, chairman, anonymization)
+- Mise en place des fichiers minimum pour un repo Github.
 
 ## 1.1.1 — 2026-12-20
 
