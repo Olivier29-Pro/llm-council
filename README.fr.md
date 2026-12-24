@@ -1,6 +1,6 @@
 # Claude LLM Council
 [English](README.md) | **Français**
-![LLM Council : 5 conseillers IA autour d'une table, avec un Chairman](assets/LLM_Council_hero_table_v2.jpeg)
+![LLM Council : 6 conseillers IA autour d'une table, avec un Chairman](assets/LLM_Council_hero_table_v2.jpeg)
 
 > Soumettez vos décisions à 6 conseillers IA en parallèle. Peer review anonyme, synthèse actionnable.
 

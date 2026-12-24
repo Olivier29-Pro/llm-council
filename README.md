@@ -1,6 +1,6 @@
 # Claude LLM Council
 **English** | [Français](README.fr.md)
-![LLM Council: 5 AI advisors around a table, with a Chairman](assets/LLM_Council_hero_table_v2_en.jpeg)
+![LLM Council: 6 AI advisors around a table, with a Chairman](assets/LLM_Council_hero_table_v2_en.jpeg)
 
 > Put your decisions before 6 AI advisors running in parallel. Anonymous peer review, actionable synthesis.
 
