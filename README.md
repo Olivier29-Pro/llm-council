@@ -92,6 +92,8 @@ The skill activates on these phrases (followed by your question):
 
 ## How it works
 
+![The LLM Council steps: framing, 6 advisors, anonymous peer review, verdict](assets/LLM_Council_workflow_en.jpeg)
+
 ```
 Your question
       │

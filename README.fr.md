@@ -92,6 +92,8 @@ Le skill s'active sur ces expressions (suivies de votre question) :
 
 ## Comment ça marche
 
+![Les étapes du LLM Council : cadrage, 6 conseillers, peer review anonyme, verdict](assets/LLM_Council_workflow.jpeg)
+
 ```
 Votre question
       │
